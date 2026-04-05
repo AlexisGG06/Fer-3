@@ -10,13 +10,16 @@ text-align:center;
 
 display:flex;
 justify-content:center;
-align-items:center;
 
-height:100vh;
+min-height:100vh;
 
-overflow:hidden;
+overflow-x:hidden;
+
+padding:20px;
 
 }
+
+/* CONTENEDOR */
 
 .container{
 
@@ -28,9 +31,13 @@ z-index:2;
 
 }
 
+/* IMAGEN */
+
 img{
 
 width:300px;
+max-width:100%;
+
 border-radius:20px;
 
 box-shadow:0 0 25px rgba(255,255,255,0.2);
@@ -38,6 +45,8 @@ box-shadow:0 0 25px rgba(255,255,255,0.2);
 margin:20px 0;
 
 }
+
+/* BOTON */
 
 button{
 
@@ -63,6 +72,8 @@ background:#ffd27f;
 
 }
 
+/* TEXTO */
+
 #mensaje{
 
 font-size:20px;
@@ -70,24 +81,41 @@ line-height:1.6;
 
 }
 
+/* TEXTO EXTRA */
+
+.extra{
+
+margin-top:30px;
+font-size:18px;
+opacity:0.9;
+
+}
+
+/* OCULTO */
+
 .oculto{
 
 display:none;
 
 }
 
-/* estrellas */
+/* ESTRELLAS */
 
 .stars{
 
-position:absolute;
+position:fixed;
+
+top:0;
+left:0;
 
 width:100%;
 height:100%;
 
 background:url("https://www.transparenttextures.com/patterns/stardust.png");
 
-animation: moverEstrellas 60s linear infinite;
+animation:moverEstrellas 60s linear infinite;
+
+z-index:0;
 
 }
 
@@ -99,11 +127,11 @@ to{background-position:1000px 1000px;}
 
 }
 
-/* huellas */
+/* HUELLITAS */
 
 .huellas{
 
-position:absolute;
+position:fixed;
 
 bottom:20px;
 
@@ -111,7 +139,7 @@ width:100%;
 
 font-size:25px;
 
-animation: caminar 12s linear infinite;
+animation:caminar 12s linear infinite;
 
 opacity:0.7;
 
@@ -122,5 +150,37 @@ opacity:0.7;
 0%{transform:translateX(-100%);}
 
 100%{transform:translateX(100%);}
+
+}
+
+/* RESPONSIVE PARA CELULAR */
+
+@media (max-width:600px){
+
+.container{
+
+padding:10px;
+
+}
+
+img{
+
+width:90%;
+
+}
+
+#mensaje{
+
+font-size:18px;
+
+}
+
+button{
+
+font-size:16px;
+
+padding:10px 20px;
+
+}
 
 }
